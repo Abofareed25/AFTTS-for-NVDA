@@ -1,0 +1,612 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AF TTS"
+"Report-Msgid-Bugs-To: "
+"PO-Revision-Date: 2026-12-29 00:00+0200"
+"Last-Translator: Abu Fareed"
+"Language-Team: en"
+"Language: en"
+"MIME-Version: 1.0"
+"Content-Type: text/plain; charset=UTF-8"
+"Content-Transfer-Encoding: 8bit"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);"
+
+msgid "%d AF TTS voices are offered to other programs."
+msgstr "%d AF TTS voices are offered to other programs."
+
+msgid "%d voices are checked."
+msgstr "%d voices are checked."
+
+msgid "%d voices are in the other programs' voice lists now."
+msgstr "%d voices are in the other programs' voice lists now."
+
+msgid "%d voices are ready. %d could not be downloaded."
+msgstr "%d voices are ready. %d could not be downloaded."
+
+msgid "%d voices are ready. They are in the voice list now."
+msgstr "%d voices are ready. They are in the voice list now."
+
+msgid "%d voices were removed from the other programs' voice lists."
+msgstr "%d voices were removed from the other programs' voice lists."
+
+msgid "%d voices were removed."
+msgstr "%d voices were removed."
+
+msgid "%s - %s"
+msgstr "%s - %s"
+
+msgid "%s is in the other programs' voice lists now."
+msgstr "%s is in the other programs' voice lists now."
+
+msgid "%s is ready. It is in the voice list now."
+msgstr "%s is ready. It is in the voice list now."
+
+msgid "%s was imported. It is in the voice list now."
+msgstr "%s was imported. It is in the voice list now."
+
+msgid "%s was removed."
+msgstr "%s was removed."
+
+msgid "%s was saved."
+msgstr "%s was saved."
+
+msgid "%s, %s"
+msgstr "%s, %s"
+
+msgid "&Add to SAPI 5"
+msgstr "&Add to SAPI 5"
+
+msgid "&Clear"
+msgstr "&Clear"
+
+msgid "&Download"
+msgstr "&Download"
+
+msgid "&Download and Manage Voices..."
+msgstr "&Download and Manage Voices..."
+
+msgid "&Emoji"
+msgstr "&Emoji"
+
+msgid "&Engine:"
+msgstr "&Engine:"
+
+msgid "&Export"
+msgstr "&Export"
+
+msgid "&Export a voice..."
+msgstr "&Export a voice..."
+
+msgid "&Gemini online voice..."
+msgstr "&Gemini online voice..."
+
+msgid "&Get a key"
+msgstr "&Get a key"
+
+msgid "&Import a voice pack..."
+msgstr "&Import a voice pack..."
+
+msgid "&Language:"
+msgstr "&Language:"
+
+msgid "&Listen to this voice"
+msgstr "&Listen to this voice"
+
+msgid "&Numbers"
+msgstr "&Numbers"
+
+msgid "&Other languages"
+msgstr "&Other languages"
+
+msgid "&Pitch"
+msgstr "&Pitch"
+
+msgid "&Punctuation"
+msgstr "&Punctuation"
+
+msgid "&Quality:"
+msgstr "&Quality:"
+
+msgid "&Rate"
+msgstr "&Rate"
+
+msgid "&Remove"
+msgstr "&Remove"
+
+msgid "&Remove from SAPI 5"
+msgstr "&Remove from SAPI 5"
+
+msgid "&Save key"
+msgstr "&Save key"
+
+msgid "&Search for a voice:"
+msgstr "&Search for a voice:"
+
+msgid "&Search:"
+msgstr "&Search:"
+
+msgid "&Show:"
+msgstr "&Show:"
+
+msgid "&Speaker number:"
+msgstr "&Speaker number:"
+
+msgid "&Test the voice"
+msgstr "&Test the voice"
+
+msgid "&Train a voice..."
+msgstr "&Train a voice..."
+
+msgid "&Voices in other programs (SAPI 5)..."
+msgstr "&Voices in other programs (SAPI 5)..."
+
+msgid "&Volume"
+msgstr "&Volume"
+
+msgid "A Gemini key is saved. Its %d voices are in the Arabic and English voice lists."
+msgstr "A Gemini key is saved. Its %d voices are in the Arabic and English voice lists."
+
+msgid "A voice of the Fasih project."
+msgstr "A voice of the Fasih project."
+
+msgid "A voice of the RHVoice project."
+msgstr "A voice of the RHVoice project."
+
+msgid "AF &TTS"
+msgstr "AF &TTS"
+
+msgid "AF TTS"
+msgstr "AF TTS"
+
+msgid "AF TTS could not open its window. The log has the details."
+msgstr "AF TTS could not open its window. The log has the details."
+
+msgid "AF TTS could not open that window. The log has the details."
+msgstr "AF TTS could not open that window. The log has the details."
+
+msgid "AF TTS voices"
+msgstr "AF TTS voices"
+
+msgid "AF TTS voices in other programs"
+msgstr "AF TTS voices in other programs"
+
+msgid "About this voice"
+msgstr "About this voice"
+
+msgid "Add a key first."
+msgstr "Add a key first."
+
+msgid "All %d selected"
+msgstr "All %d selected"
+
+msgid "All engines"
+msgstr "All engines"
+
+msgid "All languages"
+msgstr "All languages"
+
+msgid "All marks"
+msgstr "All marks"
+
+msgid "All qualities"
+msgstr "All qualities"
+
+msgid "Arabic"
+msgstr "Arabic"
+
+msgid "Arabic &engine"
+msgstr "Arabic &engine"
+
+msgid "Arabic &voice"
+msgstr "Arabic &voice"
+
+msgid "Arabic &vowel marks"
+msgstr "Arabic &vowel marks"
+
+msgid "Automatic (best Arabic engine)"
+msgstr "Automatic (best Arabic engine)"
+
+msgid "Automatic (best English engine)"
+msgstr "Automatic (best English engine)"
+
+msgid "Automatic (best voice for each language)"
+msgstr "Automatic (best voice for each language)"
+
+msgid "Automatic (first voice of this engine)"
+msgstr "Automatic (first voice of this engine)"
+
+msgid "Barq and Rawi together"
+msgstr "Barq and Rawi together"
+
+msgid "Barq only"
+msgstr "Barq only"
+
+msgid "Built-in rule"
+msgstr "Built-in rule"
+
+msgid "Cancel &download"
+msgstr "Cancel &download"
+
+msgid "Cancelling the download."
+msgstr "Cancelling the download."
+
+msgid "Choose a voice first."
+msgstr "Choose a voice first."
+
+msgid "Choose the voice to save as a zip file, so you can keep it or move it to another computer."
+msgstr "Choose the voice to save as a zip file, so you can keep it or move it to another computer."
+
+msgid "Compact"
+msgstr "Compact"
+
+msgid "Download %s first to hear it."
+msgstr "Download %s first to hear it."
+
+msgid "Download progress"
+msgstr "Download progress"
+
+msgid "Download voices"
+msgstr "Download voices"
+
+msgid "Downloaded voices"
+msgstr "Downloaded voices"
+
+msgid "Downloading %d voices."
+msgstr "Downloading %d voices."
+
+msgid "Downloading %s, %s."
+msgstr "Downloading %s, %s."
+
+msgid "Drop punctuation"
+msgstr "Drop punctuation"
+
+msgid "Engine"
+msgstr "Engine"
+
+msgid "English"
+msgstr "English"
+
+msgid "English &voice"
+msgstr "English &voice"
+
+msgid "English e&ngine"
+msgstr "English e&ngine"
+
+msgid "Export a voice"
+msgstr "Export a voice"
+
+msgid "Fasih (RHVoice)"
+msgstr "Fasih (RHVoice)"
+
+msgid "Fasih (RHVoice) voices"
+msgstr "Fasih (RHVoice) voices"
+
+msgid "Gemini &key:"
+msgstr "Gemini &key:"
+
+msgid "Gemini key"
+msgstr "Gemini key"
+
+msgid "Gemini online voice"
+msgstr "Gemini online voice"
+
+msgid "Gemini speaks online with your own Google AI Studio key. Add the key here and its 30 voices appear in the Arabic and English voice lists. Nothing is sent to Google unless you choose one of those voices."
+msgstr "Gemini speaks online with your own Google AI Studio key. Add the key here and its 30 voices appear in the Arabic and English voice lists. Nothing is sent to Google unless you choose one of those voices."
+
+msgid "High"
+msgstr "High"
+
+msgid "Import a voice pack"
+msgstr "Import a voice pack"
+
+msgid "KittenTTS"
+msgstr "KittenTTS"
+
+msgid "Kokoro"
+msgstr "Kokoro"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Leave as digits"
+msgstr "Leave as digits"
+
+msgid "Leave as they are"
+msgstr "Leave as they are"
+
+msgid "Low"
+msgstr "Low"
+
+msgid "Manage voices"
+msgstr "Manage voices"
+
+msgid "Matcha-TTS"
+msgstr "Matcha-TTS"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "No AF TTS voice is offered to other programs yet."
+msgstr "No AF TTS voice is offered to other programs yet."
+
+msgid "No Gemini key yet. The online voices stay hidden until you add one."
+msgstr "No Gemini key yet. The online voices stay hidden until you add one."
+
+msgid "No punctuation"
+msgstr "No punctuation"
+
+msgid "No voice is checked."
+msgstr "No voice is checked."
+
+msgid "No voice was found in that pack."
+msgstr "No voice was found in that pack."
+
+msgid "None selected"
+msgstr "None selected"
+
+msgid "Off"
+msgstr "Off"
+
+msgid "One voice was removed from the other programs' voice lists."
+msgstr "One voice was removed from the other programs' voice lists."
+
+msgid "Open %s in your browser to create a key."
+msgstr "Open %s in your browser to create a key."
+
+msgid "Open the &voices folder"
+msgstr "Open the &voices folder"
+
+msgid "Opening the Gemini key page. Create a key, copy it, and paste it here."
+msgstr "Opening the Gemini key page. Create a key, copy it, and paste it here."
+
+msgid "Other programs cannot use the AF TTS voices yet: the small Windows component SAPI 5 needs is not part of this build. NVDA itself is not affected."
+msgstr "Other programs cannot use the AF TTS voices yet: the small Windows component SAPI 5 needs is not part of this build. NVDA itself is not affected."
+
+msgid "Other programs on this computer reach speech through SAPI 5. These are the AF TTS voices you have downloaded. Space ticks a voice, then Add to SAPI 5 puts it in those programs' voice lists, or Remove from SAPI 5 takes it back out."
+msgstr "Other programs on this computer reach speech through SAPI 5. These are the AF TTS voices you have downloaded. Space ticks a voice, then Add to SAPI 5 puts it in those programs' voice lists, or Remove from SAPI 5 takes it back out."
+
+msgid "Other programs on this computer reach speech through SAPI 5. These are your downloaded AF TTS voices, then the option to speak through NVDA itself, then the voices other programs already have. Space ticks a row, then Add or Remove acts on the ticked rows."
+msgstr "Other programs on this computer reach speech through SAPI 5. These are your downloaded AF TTS voices, then the option to speak through NVDA itself, then the voices other programs already have. Space ticks a row, then Add or Remove acts on the ticked rows."
+
+msgid "Piper VITS"
+msgstr "Piper VITS"
+
+msgid "Playing the sample of %s."
+msgstr "Playing the sample of %s."
+
+msgid "PocketTTS"
+msgstr "PocketTTS"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Punctuation &level"
+msgstr "Punctuation &level"
+
+msgid "Quality"
+msgstr "Quality"
+
+msgid "RHVoice could not take this text."
+msgstr "RHVoice could not take this text."
+
+msgid "RHVoice produced no sound for this text."
+msgstr "RHVoice produced no sound for this text."
+
+msgid "RHVoice voices"
+msgstr "RHVoice voices"
+
+msgid "Rawi only"
+msgstr "Rawi only"
+
+msgid "Remove %d voices from this computer?"
+msgstr "Remove %d voices from this computer?"
+
+msgid "Remove the voice %s from this computer?"
+msgstr "Remove the voice %s from this computer?"
+
+msgid "Save the voice as"
+msgstr "Save the voice as"
+
+msgid "Say every digit on its own"
+msgstr "Say every digit on its own"
+
+msgid "Say numbers as words"
+msgstr "Say numbers as words"
+
+msgid "Say the emoji name"
+msgstr "Say the emoji name"
+
+msgid "Say the punctuation name"
+msgstr "Say the punctuation name"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Search for a voice"
+msgstr "Search for a voice"
+
+msgid "Select &All"
+msgstr "Select &All"
+
+msgid "Select &none"
+msgstr "Select &none"
+
+msgid "Sentence ends only"
+msgstr "Sentence ends only"
+
+msgid "Speak through NVDA, with whatever voice NVDA is using, including Vocalizer and Acapela"
+msgstr "Speak through NVDA, with whatever voice NVDA is using, including Vocalizer and Acapela"
+
+msgid "Speaker %d"
+msgstr "Speaker %d"
+
+msgid "Speaker %d of %d in the Supertonic model."
+msgstr "Speaker %d of %d in the Supertonic model."
+
+msgid "Speaker number"
+msgstr "Speaker number"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Supertonic 3"
+msgstr "Supertonic 3"
+
+msgid "Testing the online voice, one moment."
+msgstr "Testing the online voice, one moment."
+
+msgid "That file is not a voice pack."
+msgstr "That file is not a voice pack."
+
+msgid "That pack could not be opened: %s"
+msgstr "That pack could not be opened: %s"
+
+msgid "That synthesizer is not available."
+msgstr "That synthesizer is not available."
+
+msgid "That voice is already on this computer; there is nothing to download."
+msgstr "That voice is already on this computer; there is nothing to download."
+
+msgid "That voice is not on this computer."
+msgstr "That voice is not on this computer."
+
+msgid "The Gemini key is saved. Its voices are in the voice lists now."
+msgstr "The Gemini key is saved. Its voices are in the voice lists now."
+
+msgid "The Gemini key was cleared."
+msgstr "The Gemini key was cleared."
+
+msgid "The RHVoice engine could not be loaded: %s"
+msgstr "The RHVoice engine could not be loaded: %s"
+
+msgid "The RHVoice engine could not start with its data."
+msgstr "The RHVoice engine could not start with its data."
+
+msgid "The RHVoice engine is not part of this build."
+msgstr "The RHVoice engine is not part of this build."
+
+msgid "The Windows component that lets other programs use these voices is not part of this build yet, so nothing was added. NVDA itself uses the voices without it."
+msgstr "The Windows component that lets other programs use these voices is not part of this build yet, so nothing was added. NVDA itself uses the voices without it."
+
+msgid "The component that speaks through NVDA is not installed."
+msgstr "The component that speaks through NVDA is not installed."
+
+msgid "The component that speaks through NVDA is not part of this build."
+msgstr "The component that speaks through NVDA is not part of this build."
+
+msgid "The download failed: %s"
+msgstr "The download failed: %s"
+
+msgid "The download was cancelled."
+msgstr "The download was cancelled."
+
+msgid "The downloaded file could not be unpacked: %s"
+msgstr "The downloaded file could not be unpacked: %s"
+
+msgid "The installer could not be started: %s"
+msgstr "The installer could not be started: %s"
+
+msgid "The installer that lets other programs speak through NVDA is open. Finish it, and they will speak with your NVDA voice."
+msgstr "The installer that lets other programs speak through NVDA is open. Finish it, and they will speak with your NVDA voice."
+
+msgid "The online voice works."
+msgstr "The online voice works."
+
+msgid "The sample of %s could not be made."
+msgstr "The sample of %s could not be made."
+
+msgid "The ticked rows are already in SAPI 5."
+msgstr "The ticked rows are already in SAPI 5."
+
+msgid "The ticked rows are not in SAPI 5."
+msgstr "The ticked rows are not in SAPI 5."
+
+msgid "The ticked voices are already in the other programs' voice lists."
+msgstr "The ticked voices are already in the other programs' voice lists."
+
+msgid "The ticked voices are not in the other programs' voice lists."
+msgstr "The ticked voices are not in the other programs' voice lists."
+
+msgid "The training window could not be opened."
+msgstr "The training window could not be opened."
+
+msgid "The uninstaller could not be started: %s"
+msgstr "The uninstaller could not be started: %s"
+
+msgid "The uninstaller for speaking through NVDA is open. Finish it to remove it."
+msgstr "The uninstaller for speaking through NVDA is open. Finish it to remove it."
+
+msgid "The voice could not be installed: %s"
+msgstr "The voice could not be installed: %s"
+
+msgid "The voice could not be saved: %s"
+msgstr "The voice could not be saved: %s"
+
+msgid "The voice was unpacked but its folder was not found."
+msgstr "The voice was unpacked but its folder was not found."
+
+msgid "The voices folder is %s"
+msgstr "The voices folder is %s"
+
+msgid "There is no voice to save yet."
+msgstr "There is no voice to save yet."
+
+msgid "This can only be done on Windows."
+msgstr "This can only be done on Windows."
+
+msgid "This voice comes with NVDA or with a synthesizer already on this computer, so there is nothing to download."
+msgstr "This voice comes with NVDA or with a synthesizer already on this computer, so there is nothing to download."
+
+msgid "This voice comes with the add-on, so there is nothing to download."
+msgstr "This voice comes with the add-on, so there is nothing to download."
+
+msgid "This voice could not be played."
+msgstr "This voice could not be played."
+
+msgid "Voice packs (*.zip)|*.zip"
+msgstr "Voice packs (*.zip)|*.zip"
+
+msgid "Voices"
+msgstr "Voices"
+
+msgid "Voices of other synthesizers in NVDA"
+msgstr "Voices of other synthesizers in NVDA"
+
+msgid "Voices you can download"
+msgstr "Voices you can download"
+
+msgid "Which voices to show"
+msgstr "Which voices to show"
+
+msgid "You have not downloaded a voice yet, so there is nothing to offer to other programs."
+msgstr "You have not downloaded a voice yet, so there is nothing to offer to other programs."
+
+msgid "You have not downloaded a voice yet. You can still let other programs speak through NVDA."
+msgstr "You have not downloaded a voice yet. You can still let other programs speak through NVDA."
+
+msgid "Zip files (*.zip)|*.zip"
+msgstr "Zip files (*.zip)|*.zip"
+
+msgid "already available"
+msgstr "already available"
+
+msgid "already in SAPI 5, belongs to another program"
+msgstr "already in SAPI 5, belongs to another program"
+
+msgid "another program"
+msgstr "another program"
+
+msgid "checked"
+msgstr "checked"
+
+msgid "downloaded"
+msgstr "downloaded"
+
+msgid "in SAPI 5"
+msgstr "in SAPI 5"
+
+msgid "not checked"
+msgstr "not checked"
+
+msgid "not in SAPI 5"
+msgstr "not in SAPI 5"

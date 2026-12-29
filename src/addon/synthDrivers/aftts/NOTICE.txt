@@ -1,0 +1,90 @@
+AF TTS for NVDA
+Copyright (C) 2026 Abu Fareed. GPL-3.0.
+
+This add-on ships:
+- Barq, the Arabic diacritization library by Planet BlindTech
+  (https://github.com/PlanetBlindTech/barq), GPL-3.0. Its Windows library
+  barq.dll and model barq.tash are used unmodified, taken from release
+  v2026.12.29 (29 December 2026); the licence is in
+  vendor/barq/LICENSE-GPL-3.0.txt.
+- The sherpa-onnx runtime (https://github.com/k2-fsa/sherpa-onnx), Apache-2.0,
+  as the wheels in vendor/. They are unpacked into the user's AF TTS folder on
+  first use.
+- Sample recordings made with the voices themselves for the voices listed in
+  samples/. No voice model is included: every voice is downloaded by the user
+  from its publisher inside the add-on, under that publisher's licence.
+
+The voices the add-on can download are published by the sherpa-onnx project and
+by the authors of each model (Piper, Kokoro, KittenTTS, Matcha-TTS, Supertonic,
+PocketTTS, Nabra). The licences of the engines are shown for every voice in the
+Download voices page.
+
+Rawi (vendor/rawi/): the Arabic diacritizer from Fasih by Riad Assoum
+(https://github.com/riadassoum/Fasih), GPL-3.0. rawi.dll, rawi_fasih.rawn and
+vocab.json are bundled unmodified; the licence is in vendor/rawi/, and the
+source of that project is published at the address above.
+
+RHVoice (vendor/rhvoice/): the speech engine Fasih is built on, by the RHVoice
+project (https://github.com/RHVoice/RHVoice), GPL-2.0. RHVoice.dll and its
+language data are bundled unmodified, with the voices Aseel, Riad and Bdl.
+
+The Fasih pronunciation stack (vendor/fasih/): the dictionary manager, the
+Arabic and English text front ends, the Arabic number/date/currency reading and
+the connected-speech handling from Fasih by Riad Assoum
+(https://github.com/riadassoum/Fasih), GPL-3.0, carried over with its structure
+and data files unchanged. The Arabic number reading uses num2words, pyarabic
+and hijridate (MIT and GPL, in vendor/fasih/arabic/lib_pure/).
+
+Syntherceptor (vendor/syntherceptor/): the SAPI 5 bridge by James Teh
+(https://syntherceptor.jantrid.net/), GPL-2.0, bundled unmodified.
+
+Voice packs: the Fasih voices (compact and premium) and the RHVoice English
+voices are downloaded on request from their publishers' own release pages
+(github.com/riadassoum/Fasih and rhvoice.kvark.crazedns.ru) under those
+projects' licences. Some Fasih premium voices are cloned voices licensed for
+personal, non-commercial use; that is stated on the voice's own row.
+
+MMS Arabic (Meta, facebook/mms-tts-ara) is not part of this package: it is
+CC BY-NC 4.0, converted to ONNX by us, and downloaded separately with its
+attribution, licence link and non-commercial restriction shown with it. It is
+published at github.com/Abofareed25/AFTTS-for-NVDA/releases/tag/voices with its
+full notice, mms-ara/NOTICE.txt inside the archive.
+
+TinyVoca (vendor/tinyvoca/): the TinyVoca engine, its text front end and its
+dialect tables are from Fasih by Riad Assoum (github.com/riadassoum/Fasih),
+GPL-3.0. The voice models it runs are Muhammed Nazeem's tiny-voca models,
+Apache-2.0, downloaded from their publisher on request and never packed here.
+
+Phonon (vendor/tinyvoca/phonon.py, phonon_host.exe): the voice engine from
+github.com/OnjLouis/phononNVDA, GPL-2.0-or-later, carried unmodified. None of its
+runtime or models is part of this package. On request the add-on downloads
+OnjLouis's runtime (ptts_ffi.dll, libunwind.dll: MIT or Apache-2.0) and his
+language packs from his releases, and checks each against the SHA-256 he
+publishes. The speech model and the voices are Gradium's
+(github.com/gradium-ai/xn-ptts, huggingface.co/gradium/phonon-40m-multilingual and
+huggingface.co/gradium/phonon-voices): Creative Commons
+Attribution-NonCommercial 4.0 International, https://creativecommons.org/licenses/by-nc/4.0/,
+attribution to Gradium required, commercial use not allowed. That is why they are
+downloaded separately, shown with that attribution on each voice's row, and never
+packed inside this GPL-3.0 add-on.
+
+Cadence (vendor/tinyvoca/cadence.py, neural_host.exe): the Cadence Pulse engine
+by notex29 (github.com/notex29/cadence-pulse-android-sdk), used under the Cadence
+Pulse Software License Agreement 1.0, a proprietary licence that allows the
+engine to be included and integrated as a component with attribution. This
+notice is that attribution. The engine library and its voice data are downloaded
+from the author's own release page when a Cadence voice is chosen; this package
+does not contain them, and they are not sold or sublicensed here.
+
+PocketTTS speaks in a voice it is given: this add-on ships kyutai's Loona clip
+(data/pocket-reference.wav) as that voice. The clip comes from kyutai's
+delayed-streams-modeling audio set, published with PocketTTS under Creative
+Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/), and the
+model itself is CC BY 4.0 from huggingface.co/kyutai/pocket-tts.
+
+Voice training (vendor/fasih_trainer/): the trainer from Fasih by Riad Assoum
+(https://github.com/riadassoum/Fasih), GPL-3.0, carried unmodified with its own
+training scripts and tools. On first use it downloads its private embedded
+Python from python.org and the libraries it needs from PyPI, each file checked
+against its published SHA-256, into the user's own folder; the add-on ships none
+of that runtime.

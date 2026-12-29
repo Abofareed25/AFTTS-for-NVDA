@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AF TTS</title>
+</head>
+<body>
+<h1>AF TTS</h1>
+<p>AF TTS adds one speech synthesizer to NVDA that speaks Arabic and English with the voice you choose for each language. You pick an Arabic voice and an English voice, set rate, pitch and volume, and AF TTS switches between the two by itself inside the same sentence. It can also use every synthesizer already installed in NVDA, so the voices of Windows and of other add-ons can be mixed with AF TTS's own voices.</p>
+
+<h2>Choosing the voice</h2>
+<ol>
+<li>Press NVDA+Control+S, choose <strong>AF TTS</strong> from the list of synthesizers and press Enter.</li>
+<li>Press NVDA+Control+V to open the voice settings.</li>
+<li>The first two settings are <strong>Arabic voice</strong> and <strong>English voice</strong>. Each one lists the voices that speak that language, from AF TTS and from every other synthesizer NVDA has. Leave either one on Automatic and AF TTS uses the best voice it finds for that language.</li>
+<li><strong>Other languages</strong> is the voice used for text that is neither Arabic nor English.</li>
+<li>Below them are <strong>Rate</strong>, <strong>Pitch</strong> and <strong>Volume</strong>, then the reading options.</li>
+</ol>
+
+<h2>Reading options</h2>
+<ul>
+<li><strong>Arabic vowel marks (tashkeel)</strong>: Off, Built-in rule, Barq, or Barq then the built-in rule. Barq is the diacritization library by Planet BlindTech; it is shipped with the add-on and works offline.</li>
+<li><strong>Emoji</strong>: leave them as they are, or hear the name of the emoji.</li>
+<li><strong>Punctuation</strong>: leave it as it is, hear the name of each mark, or drop it.</li>
+<li><strong>Numbers</strong>: leave them as digits, hear them as words, or hear every digit on its own.</li>
+</ul>
+
+<h2>Downloading voices</h2>
+<p>Open NVDA's menu, then Tools, then <strong>AF TTS voices...</strong> The window has two tabs.</p>
+<p><strong>Download voices</strong> lists every voice the add-on can fetch, with a search box and three filters: engine, language and quality. Each row reads the voice's name, its engine, its language, its size and whether it is downloaded. <strong>Listen to this voice</strong> plays a sample; if the voice is not downloaded yet you hear the published sample when there is one, and otherwise the add-on tells you to download it first. <strong>Download</strong> fetches the voice from its publisher, shows the progress, and makes it appear in the voice list at once. <strong>Cancel download</strong> stops it.</p>
+<p><strong>Manage voices</strong> shows the voices you have downloaded, with their size on disk. <strong>Listen to this voice</strong> plays the sample, <strong>Remove</strong> deletes the voice, and <strong>Open the voices folder</strong> shows where they live. For a model that carries several speakers, a speaker number box appears. Change <strong>Show</strong> to <em>Voices of other synthesizers in NVDA</em> to hear the voices of the other synthesizers without leaving the add-on.</p>
+
+<h2>Automatic catalogue updates</h2>
+<p>The lists of downloadable voices are read from their publishers when the window opens, at most once a day, so voices published after this version of the add-on appear on their own: the sherpa-onnx release page, the Fasih voice list, the RHVoice catalogue, Gradium's Phonon voices and Fasih's TinyVoca models. The lists are kept on disk and used when there is no internet connection.</p>
+
+<h2>The engines</h2>
+<ul>
+<li><strong>Piper VITS</strong>, <strong>Kokoro</strong>, <strong>KittenTTS</strong>, <strong>Matcha-TTS</strong>, <strong>Supertonic 3</strong> and <strong>PocketTTS</strong> voices, running on sherpa-onnx. They are downloaded from the sherpa-onnx project, which republishes each model from its own authors.</li>
+<li><strong>Fasih and RHVoice</strong>: the Fasih voices of Riad Assoum and the English RHVoice voices, spoken by the RHVoice engine inside the add-on, with Fasih's Arabic and English reading rules always on.</li>
+<li><strong>TinyVoca</strong>: small Arabic and English models, including Egyptian, Levantine and Saudi voices that read by their own dialect's rules.</li>
+<li><strong>Phonon</strong>: Gradium's multilingual model, Arabic and English voices, run in its own process.</li>
+<li><strong>Cadence Pulse</strong>: Zakaria Belhadi's small offline engine, Arabic and English voices.</li>
+<li><strong>Nabra</strong> for Arabic and <strong>Meta MMS Arabic</strong>, which is downloaded from the project's own page because its licence keeps it out of the package.</li>
+<li><strong>Gemini</strong>, the online voice, with your own API key.</li>
+<li><strong>Every synthesizer NVDA already has</strong>: eSpeak NG, Microsoft SAPI 5, Windows OneCore voices, and the synthesizers other add-ons install.</li>
+</ul>
+<p>Each voice is downloaded, heard and removed on its own. Where several voices share one model file, downloading one of them fetches that file once and adds only the voice you chose.</p>
+
+<h2>The other tools</h2>
+<ul>
+<li><strong>Tools, AF TTS, Download voices</strong> and <strong>Manage voices</strong>: the voice lists described above.</li>
+<li><strong>Gemini voice</strong>: where you paste your own API key, save it and test the online voice.</li>
+<li><strong>Import a voice pack</strong> and <strong>Export a voice</strong>: to bring a voice pack in, or to save a downloaded voice as a zip and move it to another computer.</li>
+<li><strong>SAPI 5 voices</strong>: to make AF TTS's voices appear to other programs through SAPI 5.</li>
+<li><strong>Train a voice</strong>: Fasih's trainer behind our own menu entry, in its own window and its own process, so training never holds NVDA up.</li>
+</ul>
+
+<h2>Notes</h2>
+<ul>
+<li>Pitch is applied by the synthesizers that offer it. The neural voices have no pitch control; rate and volume apply to all voices.</li>
+<li>Arabic vowel marks need a moment on the first sentence while Barq loads its model.</li>
+<li>Voices are stored in <code>%APPDATA%\nvda\afTTS</code>, so they survive an update of the add-on and are removed only when you remove them.</li>
+<li>Everything runs offline once a voice is downloaded. Nothing is sent anywhere except the Gemini voice, which needs the internet and your own key.</li>
+<li>Every voice has a sample you can hear before downloading it. Where a publisher published no clip of a voice, the sample was recorded with that same voice's own model, and the add-on says where each sample came from.</li>
+</ul>
+
+<h2>Licences</h2>
+<p>AF TTS is free software under the GNU General Public License, version 3. It ships Barq (GPL-3.0, Planet BlindTech), Syntherceptor (GPL-2.0, James Teh, unmodified, in its own folder with its source offer), the sherpa-onnx runtime (Apache-2.0) and the samples it made; the voices themselves are downloaded from their publishers under their own licences, which the window shows for each voice.</p>
+<h2>About</h2>
+<p>AF TTS, version 1.0, by أبو فريد (Abo Fareed).</p>
+<p>Project page: <a href="https://github.com/Abofareed25">https://github.com/Abofareed25</a></p>
+</body>
+</html>

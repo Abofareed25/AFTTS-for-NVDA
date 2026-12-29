@@ -1,0 +1,612 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AF TTS"
+"Report-Msgid-Bugs-To: "
+"PO-Revision-Date: 2026-12-29 00:00+0200"
+"Last-Translator: Abu Fareed"
+"Language-Team: ar"
+"Language: ar"
+"MIME-Version: 1.0"
+"Content-Type: text/plain; charset=UTF-8"
+"Content-Transfer-Encoding: 8bit"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);"
+
+msgid "%d AF TTS voices are offered to other programs."
+msgstr "يوجد %d صوت من AF TTS معروض على البرامج الأخرى."
+
+msgid "%d voices are checked."
+msgstr "تم تحديد %d صوتًا."
+
+msgid "%d voices are in the other programs' voice lists now."
+msgstr "أصبح %d صوتًا في قوائم أصوات البرامج الأخرى."
+
+msgid "%d voices are ready. %d could not be downloaded."
+msgstr "أصبح %d صوتًا جاهزًا. تعذر تنزيل %d منها."
+
+msgid "%d voices are ready. They are in the voice list now."
+msgstr "أصبح %d صوتًا جاهزًا. صارت في قائمة الأصوات الآن."
+
+msgid "%d voices were removed from the other programs' voice lists."
+msgstr "حُذف %d صوتًا من قوائم أصوات البرامج الأخرى."
+
+msgid "%d voices were removed."
+msgstr "تم حذف %d صوتًا."
+
+msgid "%s - %s"
+msgstr "%s - %s"
+
+msgid "%s is in the other programs' voice lists now."
+msgstr "أصبح %s في قوائم أصوات البرامج الأخرى."
+
+msgid "%s is ready. It is in the voice list now."
+msgstr "%s جاهز. أصبح في قائمة الأصوات."
+
+msgid "%s was imported. It is in the voice list now."
+msgstr "تم استيراد %s. أصبح في قائمة الأصوات."
+
+msgid "%s was removed."
+msgstr "تم حذف %s."
+
+msgid "%s was saved."
+msgstr "تم حفظ %s."
+
+msgid "%s, %s"
+msgstr "%s، %s"
+
+msgid "&Add to SAPI 5"
+msgstr "&إضافة إلى SAPI 5"
+
+msgid "&Clear"
+msgstr "&إفراغ"
+
+msgid "&Download"
+msgstr "&تنزيل"
+
+msgid "&Download and Manage Voices..."
+msgstr "&تنزيل الأصوات وإدارتها..."
+
+msgid "&Emoji"
+msgstr "&إيموجي"
+
+msgid "&Engine:"
+msgstr "الم&حرك:"
+
+msgid "&Export"
+msgstr "&تصدير"
+
+msgid "&Export a voice..."
+msgstr "&تصدير صوت..."
+
+msgid "&Gemini online voice..."
+msgstr "صوت &Gemini عبر الإنترنت..."
+
+msgid "&Get a key"
+msgstr "&الحصول على مفتاح"
+
+msgid "&Import a voice pack..."
+msgstr "&استيراد حزمة صوت..."
+
+msgid "&Language:"
+msgstr "ال&لغة:"
+
+msgid "&Listen to this voice"
+msgstr "الاستماع إلى هذا ال&صوت"
+
+msgid "&Numbers"
+msgstr "الأ&رقام"
+
+msgid "&Other languages"
+msgstr "اللغات الأ&خرى"
+
+msgid "&Pitch"
+msgstr "ال&حدة"
+
+msgid "&Punctuation"
+msgstr "ال&ترقيم"
+
+msgid "&Quality:"
+msgstr "ال&جودة:"
+
+msgid "&Rate"
+msgstr "ال&سرعة"
+
+msgid "&Remove"
+msgstr "&إزالة"
+
+msgid "&Remove from SAPI 5"
+msgstr "&إزالة من SAPI 5"
+
+msgid "&Save key"
+msgstr "&حفظ المفتاح"
+
+msgid "&Search for a voice:"
+msgstr "&ابحث عن صوت:"
+
+msgid "&Search:"
+msgstr "&بحث:"
+
+msgid "&Show:"
+msgstr "&عرض:"
+
+msgid "&Speaker number:"
+msgstr "رقم المت&حدث:"
+
+msgid "&Test the voice"
+msgstr "&اختبار الصوت"
+
+msgid "&Train a voice..."
+msgstr "&تدريب صوت..."
+
+msgid "&Voices in other programs (SAPI 5)..."
+msgstr "الأصوات في &البرامج الأخرى (SAPI 5)..."
+
+msgid "&Volume"
+msgstr "مستوى ال&صوت"
+
+msgid "A Gemini key is saved. Its %d voices are in the Arabic and English voice lists."
+msgstr "مفتاح Gemini محفوظ. أصواته وعددها %d موجودة في قائمتي الأصوات العربية والإنجليزية."
+
+msgid "A voice of the Fasih project."
+msgstr "صوت من مشروع فصيح."
+
+msgid "A voice of the RHVoice project."
+msgstr "صوت من مشروع RHVoice."
+
+msgid "AF &TTS"
+msgstr "AF &TTS"
+
+msgid "AF TTS"
+msgstr "AF TTS"
+
+msgid "AF TTS could not open its window. The log has the details."
+msgstr "لم يستطع AF TTS فتح نافذته. التفاصيل في السجل."
+
+msgid "AF TTS could not open that window. The log has the details."
+msgstr "لم يستطع AF TTS فتح تلك النافذة. التفاصيل في السجل."
+
+msgid "AF TTS voices"
+msgstr "أصوات AF TTS"
+
+msgid "AF TTS voices in other programs"
+msgstr "أصوات AF TTS في البرامج الأخرى"
+
+msgid "About this voice"
+msgstr "عن هذا الصوت"
+
+msgid "Add a key first."
+msgstr "أضف مفتاحًا أولًا."
+
+msgid "All %d selected"
+msgstr "تم تحديد الكل: %d"
+
+msgid "All engines"
+msgstr "كل المحركات"
+
+msgid "All languages"
+msgstr "كل اللغات"
+
+msgid "All marks"
+msgstr "كل العلامات"
+
+msgid "All qualities"
+msgstr "كل مستويات الجودة"
+
+msgid "Arabic"
+msgstr "العربية"
+
+msgid "Arabic &engine"
+msgstr "المحرك ال&عربي"
+
+msgid "Arabic &voice"
+msgstr "ال&صوت العربي"
+
+msgid "Arabic &vowel marks"
+msgstr "ال&تشكيل"
+
+msgid "Automatic (best Arabic engine)"
+msgstr "تلقائي (أفضل محرك عربي)"
+
+msgid "Automatic (best English engine)"
+msgstr "تلقائي (أفضل محرك إنجليزي)"
+
+msgid "Automatic (best voice for each language)"
+msgstr "تلقائي (أفضل صوت لكل لغة)"
+
+msgid "Automatic (first voice of this engine)"
+msgstr "تلقائي (أول صوت في هذا المحرك)"
+
+msgid "Barq and Rawi together"
+msgstr "برق وراوي معًا"
+
+msgid "Barq only"
+msgstr "برق فقط"
+
+msgid "Built-in rule"
+msgstr "القاعدة المدمجة"
+
+msgid "Cancel &download"
+msgstr "إلغاء ال&تنزيل"
+
+msgid "Cancelling the download."
+msgstr "جارٍ إلغاء التنزيل."
+
+msgid "Choose a voice first."
+msgstr "اختر صوتًا أولًا."
+
+msgid "Choose the voice to save as a zip file, so you can keep it or move it to another computer."
+msgstr "اختر الصوت لحفظه في ملف zip، لتحتفظ به أو تنقله إلى كمبيوتر آخر."
+
+msgid "Compact"
+msgstr "مضغوط"
+
+msgid "Download %s first to hear it."
+msgstr "نزّل %s أولًا لتسمعه."
+
+msgid "Download progress"
+msgstr "تقدم التنزيل"
+
+msgid "Download voices"
+msgstr "تنزيل الأصوات"
+
+msgid "Downloaded voices"
+msgstr "الأصوات المنزلة"
+
+msgid "Downloading %d voices."
+msgstr "جارٍ تنزيل %d صوتًا."
+
+msgid "Downloading %s, %s."
+msgstr "جارٍ تنزيل %s، %s."
+
+msgid "Drop punctuation"
+msgstr "حذف الترقيم"
+
+msgid "Engine"
+msgstr "محرك"
+
+msgid "English"
+msgstr "الإنجليزية"
+
+msgid "English &voice"
+msgstr "ال&صوت الإنجليزي"
+
+msgid "English e&ngine"
+msgstr "الم&حرك الإنجليزي"
+
+msgid "Export a voice"
+msgstr "تصدير صوت"
+
+msgid "Fasih (RHVoice)"
+msgstr "فصيح (RHVoice)"
+
+msgid "Fasih (RHVoice) voices"
+msgstr "أصوات فصيح (RHVoice)"
+
+msgid "Gemini &key:"
+msgstr "مفتاح &Gemini:"
+
+msgid "Gemini key"
+msgstr "مفتاح Gemini"
+
+msgid "Gemini online voice"
+msgstr "صوت Gemini عبر الإنترنت"
+
+msgid "Gemini speaks online with your own Google AI Studio key. Add the key here and its 30 voices appear in the Arabic and English voice lists. Nothing is sent to Google unless you choose one of those voices."
+msgstr "يتحدث Gemini عبر الإنترنت بمفتاحك الخاص من Google AI Studio. أضف المفتاح هنا فتظهر أصواته الثلاثون في قائمتي الأصوات العربية والإنجليزية. لا يُرسل شيء إلى Google إلا إذا اخترت أحد تلك الأصوات."
+
+msgid "High"
+msgstr "عالٍ"
+
+msgid "Import a voice pack"
+msgstr "استيراد حزمة صوت"
+
+msgid "KittenTTS"
+msgstr "KittenTTS"
+
+msgid "Kokoro"
+msgstr "Kokoro"
+
+msgid "Language"
+msgstr "لغة"
+
+msgid "Leave as digits"
+msgstr "اتركها أرقامًا"
+
+msgid "Leave as they are"
+msgstr "اتركها كما هي"
+
+msgid "Low"
+msgstr "منخفض"
+
+msgid "Manage voices"
+msgstr "إدارة الأصوات"
+
+msgid "Matcha-TTS"
+msgstr "Matcha-TTS"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "No AF TTS voice is offered to other programs yet."
+msgstr "لا يوجد صوت من AF TTS معروض على البرامج الأخرى بعد."
+
+msgid "No Gemini key yet. The online voices stay hidden until you add one."
+msgstr "لا يوجد مفتاح Gemini بعد. تبقى الأصوات عبر الإنترنت مخفية حتى تضيف مفتاحًا."
+
+msgid "No punctuation"
+msgstr "بلا ترقيم"
+
+msgid "No voice is checked."
+msgstr "لا يوجد صوت محدد."
+
+msgid "No voice was found in that pack."
+msgstr "لم يوجد صوت في تلك الحزمة."
+
+msgid "None selected"
+msgstr "لم يُحدد شيء"
+
+msgid "Off"
+msgstr "إيقاف"
+
+msgid "One voice was removed from the other programs' voice lists."
+msgstr "حُذف صوت واحد من قوائم أصوات البرامج الأخرى."
+
+msgid "Open %s in your browser to create a key."
+msgstr "افتح %s في متصفحك لإنشاء مفتاح."
+
+msgid "Open the &voices folder"
+msgstr "فتح مجلد الأ&صوات"
+
+msgid "Opening the Gemini key page. Create a key, copy it, and paste it here."
+msgstr "جارٍ فتح صفحة مفتاح Gemini. أنشئ مفتاحًا وانسخه والصقه هنا."
+
+msgid "Other programs cannot use the AF TTS voices yet: the small Windows component SAPI 5 needs is not part of this build. NVDA itself is not affected."
+msgstr "لا تستطيع البرامج الأخرى استخدام أصوات AF TTS بعد: المكوّن الصغير الذي يحتاجه SAPI 5 في ويندوز ليس جزءًا من هذه النسخة. NVDA نفسه غير متأثر."
+
+msgid "Other programs on this computer reach speech through SAPI 5. These are the AF TTS voices you have downloaded. Space ticks a voice, then Add to SAPI 5 puts it in those programs' voice lists, or Remove from SAPI 5 takes it back out."
+msgstr "تصل البرامج الأخرى على هذا الكمبيوتر إلى الكلام عبر SAPI 5. هذه أصوات AF TTS التي نزلتها. مسافة تحدد الصوت، ثم إضافة إلى SAPI 5 تضعه في قوائم أصوات تلك البرامج، أو إزالة من SAPI 5 تعيده منها."
+
+msgid "Other programs on this computer reach speech through SAPI 5. These are your downloaded AF TTS voices, then the option to speak through NVDA itself, then the voices other programs already have. Space ticks a row, then Add or Remove acts on the ticked rows."
+msgstr "تصل البرامج الأخرى على هذا الكمبيوتر إلى الكلام عبر SAPI 5. هذه أصوات AF TTS التي نزلتها، ثم خيار الكلام بصوت NVDA نفسه، ثم الأصوات الموجودة أصلًا في البرامج الأخرى. مسافة تحدد الصف، ثم إضافة أو إزالة تعمل على الصفوف المحددة."
+
+msgid "Piper VITS"
+msgstr "Piper VITS"
+
+msgid "Playing the sample of %s."
+msgstr "جارٍ تشغيل عينة %s."
+
+msgid "PocketTTS"
+msgstr "PocketTTS"
+
+msgid "Premium"
+msgstr "ممتاز"
+
+msgid "Punctuation &level"
+msgstr "مستوى ال&ترقيم"
+
+msgid "Quality"
+msgstr "جودة"
+
+msgid "RHVoice could not take this text."
+msgstr "تعذر على RHVoice استلام هذا النص."
+
+msgid "RHVoice produced no sound for this text."
+msgstr "لم يصدر RHVoice أي صوت لهذا النص."
+
+msgid "RHVoice voices"
+msgstr "أصوات RHVoice"
+
+msgid "Rawi only"
+msgstr "راوي فقط"
+
+msgid "Remove %d voices from this computer?"
+msgstr "إزالة %d صوتًا من هذا الكمبيوتر؟"
+
+msgid "Remove the voice %s from this computer?"
+msgstr "هل تريد حذف الصوت %s من هذا الكمبيوتر؟"
+
+msgid "Save the voice as"
+msgstr "حفظ الصوت باسم"
+
+msgid "Say every digit on its own"
+msgstr "قل كل رقم على حدة"
+
+msgid "Say numbers as words"
+msgstr "قل الأرقام كلمات"
+
+msgid "Say the emoji name"
+msgstr "قل اسم الإيموجي"
+
+msgid "Say the punctuation name"
+msgstr "قل اسم علامة الترقيم"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search for a voice"
+msgstr "ابحث عن صوت"
+
+msgid "Select &All"
+msgstr "تحديد ال&كل"
+
+msgid "Select &none"
+msgstr "إلغاء &التحديد"
+
+msgid "Sentence ends only"
+msgstr "نهايات الجمل فقط"
+
+msgid "Speak through NVDA, with whatever voice NVDA is using, including Vocalizer and Acapela"
+msgstr "الكلام عبر NVDA، بأي صوت يستخدمه NVDA، بما فيه Vocalizer وAcapela"
+
+msgid "Speaker %d"
+msgstr "المتحدث %d"
+
+msgid "Speaker %d of %d in the Supertonic model."
+msgstr "المتحدث %d من %d في نموذج Supertonic."
+
+msgid "Speaker number"
+msgstr "رقم المتحدث"
+
+msgid "Standard"
+msgstr "عادي"
+
+msgid "Supertonic 3"
+msgstr "Supertonic 3"
+
+msgid "Testing the online voice, one moment."
+msgstr "جارٍ اختبار الصوت عبر الإنترنت، لحظة."
+
+msgid "That file is not a voice pack."
+msgstr "هذا الملف ليس حزمة صوت."
+
+msgid "That pack could not be opened: %s"
+msgstr "تعذر فتح تلك الحزمة: %s"
+
+msgid "That synthesizer is not available."
+msgstr "ذلك المركّب غير متاح."
+
+msgid "That voice is already on this computer; there is nothing to download."
+msgstr "هذا الصوت موجود على هذا الكمبيوتر؛ لا شيء لتنزيله."
+
+msgid "That voice is not on this computer."
+msgstr "هذا الصوت غير موجود على هذا الكمبيوتر."
+
+msgid "The Gemini key is saved. Its voices are in the voice lists now."
+msgstr "تم حفظ مفتاح Gemini. أصبحت أصواته في قوائم الأصوات."
+
+msgid "The Gemini key was cleared."
+msgstr "تم مسح مفتاح Gemini."
+
+msgid "The RHVoice engine could not be loaded: %s"
+msgstr "تعذر تحميل محرك RHVoice: %s"
+
+msgid "The RHVoice engine could not start with its data."
+msgstr "تعذر تشغيل محرك RHVoice مع بياناته."
+
+msgid "The RHVoice engine is not part of this build."
+msgstr "محرك RHVoice ليس جزءًا من هذه النسخة."
+
+msgid "The Windows component that lets other programs use these voices is not part of this build yet, so nothing was added. NVDA itself uses the voices without it."
+msgstr "المكوّن الذي يتيح للبرامج الأخرى استخدام هذه الأصوات ليس جزءًا من هذه النسخة بعد، لذلك لم يُضف شيء. NVDA نفسه يستخدم الأصوات دونه."
+
+msgid "The component that speaks through NVDA is not installed."
+msgstr "المكوّن الذي يتيح الكلام عبر NVDA غير مثبت."
+
+msgid "The component that speaks through NVDA is not part of this build."
+msgstr "المكوّن الذي يتيح الكلام عبر NVDA ليس جزءًا من هذه النسخة."
+
+msgid "The download failed: %s"
+msgstr "فشل التنزيل: %s"
+
+msgid "The download was cancelled."
+msgstr "تم إلغاء التنزيل."
+
+msgid "The downloaded file could not be unpacked: %s"
+msgstr "تعذر فك ضغط الملف المنزل: %s"
+
+msgid "The installer could not be started: %s"
+msgstr "تعذر تشغيل المثبّت: %s"
+
+msgid "The installer that lets other programs speak through NVDA is open. Finish it, and they will speak with your NVDA voice."
+msgstr "فتح مثبّت الكلام عبر NVDA. أكمله، وستتكلم البرامج الأخرى بصوت NVDA الذي تستخدمه."
+
+msgid "The online voice works."
+msgstr "الصوت عبر الإنترنت يعمل."
+
+msgid "The sample of %s could not be made."
+msgstr "تعذر إنشاء عينة %s."
+
+msgid "The ticked rows are already in SAPI 5."
+msgstr "الصفوف المحددة موجودة أصلًا في SAPI 5."
+
+msgid "The ticked rows are not in SAPI 5."
+msgstr "الصفوف المحددة ليست في SAPI 5."
+
+msgid "The ticked voices are already in the other programs' voice lists."
+msgstr "الأصوات المحددة موجودة أصلًا في قوائم أصوات البرامج الأخرى."
+
+msgid "The ticked voices are not in the other programs' voice lists."
+msgstr "الأصوات المحددة ليست في قوائم أصوات البرامج الأخرى."
+
+msgid "The training window could not be opened."
+msgstr "تعذر فتح نافذة التدريب."
+
+msgid "The uninstaller could not be started: %s"
+msgstr "تعذر تشغيل برنامج الإزالة: %s"
+
+msgid "The uninstaller for speaking through NVDA is open. Finish it to remove it."
+msgstr "فتح برنامج إزالة الكلام عبر NVDA. أكمله لإزالته."
+
+msgid "The voice could not be installed: %s"
+msgstr "تعذر تثبيت الصوت: %s"
+
+msgid "The voice could not be saved: %s"
+msgstr "تعذر حفظ الصوت: %s"
+
+msgid "The voice was unpacked but its folder was not found."
+msgstr "فُك ضغط الصوت لكن مجلده لم يُعثر عليه."
+
+msgid "The voices folder is %s"
+msgstr "مجلد الأصوات هو %s"
+
+msgid "There is no voice to save yet."
+msgstr "لا يوجد صوت لحفظه بعد."
+
+msgid "This can only be done on Windows."
+msgstr "يمكن فعل هذا على ويندوز فقط."
+
+msgid "This voice comes with NVDA or with a synthesizer already on this computer, so there is nothing to download."
+msgstr "هذا الصوت يأتي مع NVDA أو مع مركّب موجود على هذا الكمبيوتر، فلا شيء لتنزيله."
+
+msgid "This voice comes with the add-on, so there is nothing to download."
+msgstr "هذا الصوت يأتي مع الإضافة، فلا شيء لتنزيله."
+
+msgid "This voice could not be played."
+msgstr "تعذر تشغيل هذا الصوت."
+
+msgid "Voice packs (*.zip)|*.zip"
+msgstr "حزم الأصوات (*.zip)|*.zip"
+
+msgid "Voices"
+msgstr "الأصوات"
+
+msgid "Voices of other synthesizers in NVDA"
+msgstr "أصوات المركّبات الأخرى في NVDA"
+
+msgid "Voices you can download"
+msgstr "أصوات يمكنك تنزيلها"
+
+msgid "Which voices to show"
+msgstr "أي الأصوات تُعرض"
+
+msgid "You have not downloaded a voice yet, so there is nothing to offer to other programs."
+msgstr "لم تنزّل أي صوت بعد، فلا شيء لعرضه على البرامج الأخرى."
+
+msgid "You have not downloaded a voice yet. You can still let other programs speak through NVDA."
+msgstr "لم تنزّل أي صوت بعد. يمكنك مع ذلك أن تدع البرامج الأخرى تتكلم عبر NVDA."
+
+msgid "Zip files (*.zip)|*.zip"
+msgstr "ملفات zip (*.zip)|*.zip"
+
+msgid "already available"
+msgstr "متوفر أصلًا"
+
+msgid "already in SAPI 5, belongs to another program"
+msgstr "موجود أصلًا في SAPI 5 ويخص برنامجًا آخر"
+
+msgid "another program"
+msgstr "برنامج آخر"
+
+msgid "checked"
+msgstr "محدد"
+
+msgid "downloaded"
+msgstr "منزّل"
+
+msgid "in SAPI 5"
+msgstr "في SAPI 5"
+
+msgid "not checked"
+msgstr "غير محدد"
+
+msgid "not in SAPI 5"
+msgstr "ليس في SAPI 5"

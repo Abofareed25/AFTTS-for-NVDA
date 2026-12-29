@@ -1,0 +1,274 @@
+"""Arabic text preparation shared by training and the NVDA add-on.
+
+Input: diacritized Arabic (from Rawi or the user). Output: text for the RHVoice
+Arabic language. The one thing RHVoice's per-word rules cannot see is the
+neighbouring word, so connected-speech hamzat al-wasl is marked here:
+a word-initial bare alif (ا, no hamza) that follows another word in the same
+phrase becomes U+0671 (ٱ) and loses any vowel mark on it.
+"""
+import re
+
+ALEF, WASLA = "ا", "ٱ"
+MARKS = "ً-ْٰ"
+_word = re.compile(r"[ء-يٱپچژڤڨگکیً-ْٰـ]+")  # پ چ ژ ڤ ڨ گ ک ی are letters too
+_phrase_break = re.compile(r"[.,;:!?،؛؟۔()\[\]{}\"«»\n\-–—]")
+
+
+_COMPOSE = [  # letter, marks..., combining hamza/madda  ->  precomposed letter, marks
+    ("\u0627", "\u0654", "\u0623"), ("\u0627", "\u0655", "\u0625"), ("\u0627", "\u0653", "\u0622"),
+    ("\u0648", "\u0654", "\u0624"), ("\u064A", "\u0654", "\u0626"), ("\u0649", "\u0654", "\u0626"),
+]
+_KEEP_MARKS = "\u064B-\u0652\u0670"
+
+
+def normalize(text: str) -> str:
+    for base, comb, pre in _COMPOSE:
+        text = re.sub(base + "([" + _KEEP_MARKS + "]*)" + comb, pre + r"\1", text)
+    # other combining marks (Quranic signs, stray hamza/madda) are not readable by the voice
+    text = re.sub("[\u0610-\u061A\u0653-\u065F\u06D6-\u06ED]", "", text)
+    text = text.replace("\u0640", "")  # tatweel
+    # 3.1 (#34): tanween fath on an alif maqsura (معنىً، هُدىً) goes on the letter before it (مَعْنًى). The voice's rules take
+    # a maqsura with a mark of its own for the ya of the Uthmani script (هِىَ), so it was read "ma'nyan"; at a word's end
+    # that is never a ya, which would be written with an alif after it (رَأْيًا)
+    text = re.sub("\u064E?\u0649\u064E?\u064B(?![\u0621-\u064A\u0671\u064B-\u0652\u0670])", "\u064B\u0649", text)
+    # 3.1: the silent alif of مِائَة, and the silent alif after a waw with a damma of its own (آتَوُا ٱلزَّكَاةَ، يَبْدَؤُا)
+    text = re.sub("(?<=\u0645\u0650)\u0627(?=\u0626)", "", text)
+    text = re.sub("(?<=[\u064E\u0651]\u0648\u064F)\u0627(?![\u0621-\u064A\u064B-\u0652])|(?<=\u0624\u064F)\u0627(?![\u0621-\u064A\u064B-\u0652])", "", text)
+    # sukun written on the lam of the article before a sun letter (الْسَّلَام, لِلْتَّفَاعُل): the
+    # lam is not pronounced, so drop the sukun and make sure the sun letter has its shadda.
+    def _sun(m):
+        marks = m.group(3)
+        if "\u0651" not in marks:
+            marks = "\u0651" + marks
+        return m.group(1) + m.group(2) + marks
+    # 3.1: in اِلْتَقَى، اِلْتِزَام، اِلْتَفَتَ the lam is the word's own, not the article
+    text = re.sub("(?<![\u0621-\u064A])((?:[\u0648\u0641\u0628][\u064E\u0650])?[\u0627\u0671]\u0644)\u0652(?!\u062A\u064E[\u0621-\u064A]\u064E(?:\u0627[\u0621-\u064A]|[\u0621-\u064A](?:\u064F\u0651|\u0651\u064F)))(?=\u062A(?:"
+                  "\u064E(?:\u0642\u064E(?:\u0649|\u0627|\u0637|\u064A\u0652|\u0648\u0652|\u062A|\u0645\u064E)|\u0641\u064E?(?:\u0651|\u062A)|\u0632\u064E|\u0645[\u064E\u0650]?\u0633|\u0647\u064E?\u0645|\u062D\u064E?[\u0642\u0645]|\u0628\u064E?\u0633|\u0635\u064E?\u0642|\u062C\u064E?\u0623|\u0642\u0650)"
+                  "|\u0650(?:\u0642\u064E\u0627|\u0632\u064E\u0627|\u0641\u064E\u0627|\u0645\u064E\u0627\u0633|\u0647\u064E\u0627|\u062D\u064E\u0627|\u0628\u064E\u0627|\u0635\u064E\u0627|\u062C\u064E\u0627\u0621)))", "\\1\u0001", text)
+    text = re.sub("(?<![\u0621-\u064A\u067E\u0686\u0698\u06A4\u06A8\u06AF\u06A9\u06CC])((?:[\u0648\u0641\u0628\u0643][\u064E\u0650]?)?(?:[\u0627\u0671][\u064E]?\u0644|\u0644\u0650?\u0644))\u0652"
+                  "([\u062A\u062B\u062F\u0630\u0631\u0632\u0633\u0634\u0635\u0636\u0637\u0638\u0644\u0646])([\u064B-\u0652]*)", _sun, text)
+    text = text.replace("\u0001", "\u0652")
+    text = re.sub("(^|(?<=[^\u0621-\u064A\u067E\u0686\u0698\u06A4\u06A8\u06AF\u06A9\u06CC\u0671\u064B-\u0652\u0670]))[\u064B-\u0652\u0670]+", "", text)  # marks with no letter
+    # a word-final ي after a consonant with no mark is the long vowel ī (في، الذي، التي, left bare in
+    # partly vowelled text): without the kasra it was read as the consonant y (في ٱلدّانمارك -> f-y-dd...).
+    text = re.sub("([\u0628-\u063A\u0641-\u0648])(?=\u064A(?![\u0621-\u064A\u067E\u0686\u0698\u06A4\u06A8\u06AF\u06A9\u06CC\u064B-\u0652\u0670]))", "\\1\u0650", text)
+    return text
+
+
+# The end of the text, a sentence end, or a Latin island: arabic_pipeline turns Latin words into
+# Private Use Area placeholders and speaks them separately, so the word before one ends an utterance.
+# A prefix goes on into the Latin word, joined (وNVDA) or typed apart (ب Windows), so it keeps its vowel.
+_END = re.compile(r"(?![\u0648\u0641\u0628\u0643\u0644][\u064B-\u0652]*\s+[\uE000-\uF8FF])([\u0621-\u064A\u067E\u0686\u0698\u06A4\u06A8\u06AF\u06A9\u06CC\u0671][\u0621-\u064A\u067E\u0686\u0698\u06A4\u06A8\u06AF\u06A9\u06CC\u0671\u064B-\u0652\u0670]*)(?=\s*(?:[.!?\u061F\u06D4\n]|$)|\s+[\uE000-\uF8FF])")
+
+
+def _waqf_word(w: str) -> str:
+    """Classical pause (waqf) on one word: drop the final short vowel or tanween;
+    -atun/-atin/-atan -> -ah (bare teh marbuta is read h); -an (tanween fath + alif) -> -aa."""
+    if re.sub("[" + MARKS + "]", "", w) == "\u0627\u0644\u0644\u0647\u0645":
+        return w        # 2.23: the final fatha of اللَّهُمَّ is part of the word, not a case ending
+    if re.search("\u064B\u0627$|\u0627\u064B$", w):
+        return re.sub("(\u064B\u0627|\u0627\u064B)$", "\u064E\u0627", w)
+    if re.search("\u064B\u0649$|\u0649\u064B$", w):          # فَتًى -> فَتَى
+        return re.sub("(\u064B\u0649|\u0649\u064B)$", "\u064E\u0649", w)
+    if re.search("\u0629[\u064B-\u0652]*$", w):
+        return re.sub("\u0629[\u064B-\u0652]*$", "\u0629", w)
+    # drop the final short vowel or tanween, whatever order it has with a shadda (حَقٌّ، ثُمَّ)
+    return re.sub("[\u064B-\u0652]+$", lambda m: re.sub("[\u064B-\u0650]", "", m.group(0)), w)
+
+
+def pausal_ending(text: str) -> str:
+    return _END.sub(lambda m: _waqf_word(m.group(1)), text)
+
+
+_PHRASE_END = re.compile(r"([\u0621-\u064A\u067E\u0686\u0698\u06A4\u06A8\u06AF\u06A9\u06CC\u0671][\u0621-\u064A\u067E\u0686\u0698\u06A4\u06A8\u06AF\u06A9\u06CC\u0671\u064B-\u0652\u0670]*)(?=\s*[,:\u060C\u061B;])")
+
+
+def light_case(text: str) -> str:
+    """Everyday reading: no case endings in the middle of a phrase. Tanween and a final
+    damma or kasra are dropped, and a comma or colon is a pause like a full stop. Kept: the
+    vowel before hamzat al-wasl (it carries the joining), words in ة (their t is heard in
+    connected speech), the feminine ـكِ ـتِ (meaning), and fatha (past-tense verbs)."""
+    text = _PHRASE_END.sub(lambda m: _waqf_word(m.group(1)), text)
+    words = list(_word.finditer(text))
+    out, pos = [], 0
+    for i, m in enumerate(words):
+        w = m.group(0)
+        nxt = words[i + 1] if i + 1 < len(words) else None
+        joined = nxt is not None and not _phrase_break.search(text[m.end():nxt.start()])
+        before_wasl = joined and nxt.group(0)[:1] in (ALEF, WASLA)
+        bare = re.sub("[" + MARKS + "]", "", w)
+        if (joined and not before_wasl and len(bare) > 2 and not bare.endswith("\u0629")
+                and not re.search("[\u0643\u062A][\u064F\u0650]$", w)):
+            if re.search("[\u064C\u064D]$", w):
+                w = w[:-1]                                   # tanween damm/kasr
+            elif re.search("\u064B$", w) and not bare.endswith(("\u0627", "\u0649", "\u0627\u0621", "\u0623")):
+                # tanween fath without alif; after alif and hamza (binaa'an) and on a hamza over alif
+                # (khata'an, mabda'an) the spelling has no room for the alif, and the -an is read as on an
+                # alif (shukran)
+                w = w[:-1]
+            elif re.search("\u0651?[\u064F\u0650]$", w) and not re.search("\u0651[\u064F\u0650]$", w):
+                w = w[:-1]                                   # final damma / kasra
+        out.append(text[pos:m.start()] + w)
+        pos = m.end()
+    out.append(text[pos:])
+    return "".join(out)
+
+
+def _helping_vowel(word: str) -> str:
+    """Two silent letters meet across hamzat al-wasl (مِنْ ٱلصَّبْرِ): the first takes a
+    helping vowel. Fatha after مِن, damma after the plural مْ (هُمْ، كُمْ، تُمْ), kasra otherwise."""
+    if not word.endswith("\u0652"):
+        return word
+    bare = re.sub("[" + MARKS + "]", "", word)
+    if bare in ("من", "ومن", "فمن"):
+        v = "\u064e"
+    elif re.search("(هم|كم|تم)$", bare):
+        v = "\u064f"
+    else:
+        v = "\u0650"
+    return word[:-1] + v
+
+
+def _short_before_wasl(word: str) -> str:
+    """A long vowel at the end of a word is shortened before hamzat al-wasl, because two silent
+    sounds cannot meet: بِهَذَا ٱلصَّوْتِ -> بِهَذَ ٱلصَّوْتِ (bihadha-ssawt), فِي ٱلْبَيْتِ -> فِ ٱلْبَيْتِ,
+    عَلَى ٱلْ -> عَلَ ٱلْ, كَتَبُوا ٱلْ -> كَتَبُ ٱلْ. Only spoken form changes; tanween is left alone."""
+    # the vowel may share its letter with a shadda, in either order (صَلَّى ٱللَّهُ -> صَلَّ ٱللَّهُ, ṣalla-llāhu)
+    for pat in ("\u0651?\u064e\u0651?[\u0627\u0649]\u0652?$", "\u0651?\u0650\u0651?\u064a\u0652?$",
+                "\u0651?\u064f\u0651?\u0648\u0627?\u0652?$"):
+        m = re.search(pat, word)
+        if m:
+            return word[:m.start()] + re.sub("[\u0627\u0649\u064a\u0648\u0652]", "", m.group(0))
+    return word
+
+
+# 3.0: a word-initial alif written without its hamza is not always hamzat al-wasl. Most chat and web Arabic leaves the
+# hamza out (انا، الى، احمد), and every such alif after another word became a wasla, so انا احمد was read "na ḥmad".
+# Now: these common words get their hamza back; the article and the closed wasl list stay wasl; a vowel the diacritizer
+# put on the alif means a hamza (fatha or damma: أ, kasra: إ); with none, the alif stays wasl as before (imperatives
+# such as اكتب, and maṣdars such as اجتماع, are wasl, and cannot be told from a hamza by their letters alone).
+_QAT = {"انا": "أنا", "الى": "إلى", "ان": "أن", "او": "أو", "اي": "أي", "اذا": "إذا", "اذ": "إذ", "الا": "إلا",
+        "اما": "أما", "انت": "أنت", "انتم": "أنتم", "انتما": "أنتما", "انتن": "أنتن", "اين": "أين", "امس": "أمس",
+        "اول": "أول", "اولى": "أولى", "اخ": "أخ", "اخي": "أخي", "اخت": "أخت", "اختي": "أختي", "اب": "أب", "ابي": "أبي",
+        "ام": "أم", "امي": "أمي", "احمد": "أحمد", "ارض": "أرض", "اكثر": "أكثر", "اقل": "أقل", "احد": "أحد",
+        "احدى": "إحدى", "اخرى": "أخرى", "اخر": "آخر", "اهل": "أهل", "امام": "أمام", "اثناء": "أثناء", "انه": "أنه",
+        "انها": "أنها", "اننا": "أننا", "اني": "أني", "انني": "أنني", "ايضا": "أيضا", "اعرف": "أعرف", "اريد": "أريد",
+        "احب": "أحب", "اكون": "أكون", "امر": "أمر", "اسرة": "أسرة", "اسبوع": "أسبوع", "اسماء": "أسماء", "اطفال": "أطفال",
+        "اكبر": "أكبر", "اصغر": "أصغر", "افضل": "أفضل", "احسن": "أحسن", "اسئلة": "أسئلة", "اجل": "أجل", "امين": "أمين",
+        "ايام": "أيام", "ايها": "أيها", "اية": "أية", "انسان": "إنسان", "اسلام": "إسلام", "اذن": "إذن", "ابراهيم": "إبراهيم",
+        "اسماعيل": "إسماعيل", "اسحاق": "إسحاق", "ادريس": "إدريس", "الياس": "إلياس"}
+_WASL_WORDS = {"ابن", "ابنة", "ابنا", "ابنان", "ابنين", "اسم", "اسمه", "اسمها", "اسمي", "اسمك", "امرأة", "امرؤ",
+               "امرئ", "امرأ", "اثنان", "اثنين", "اثنتان", "اثنتين", "ايم", "ايمن", "است"}
+_MARK_AFTER_ALEF = re.compile("^" + ALEF + "\u0651?([\u064e\u064f\u0650])") if "ALEF" in dir() else None
+
+
+def _hamza_alif(w: str):
+    """A word starting with a bare alif, written without its hamza: the word with its hamza back, or None if the alif is
+    (or may be) hamzat al-wasl."""
+    bare = re.sub("[" + MARKS + "\u0640]", "", w)
+    if bare in _QAT:
+        # the hamza on the alif, the diacritizer's marks kept on the rest of the word
+        rest = w[1:]
+        h = _QAT[bare][0]
+        if h == "\u0622":                          # آ: the long vowel is in the letter, no mark on it
+            rest = re.sub("^[" + MARKS + "]+", "", rest)
+            return h + rest[1:] if rest[:1] == ALEF else h + rest
+        return h + rest
+    if bare.startswith("\u0627\u0644") or bare in _WASL_WORDS:
+        return None
+    m = re.match("^" + ALEF + "\u0651?([\u064e\u064f\u0650])", w)
+    if m:
+        return ("\u0625" if m.group(1) == "\u0650" else "\u0623") + w[1:]
+    return None
+
+
+# 3.1: hamzat al-wasl after a joined و، ف or ب (وَاسْتَمَعَ، فَاكْتُبْ، بِاسْمِ): the alif is silent; written plainly it was read
+# as a long vowel (waastama'a). Known by what follows it: a letter with a sukun, or the doubled ت د ط ض ز of اِفْتَعَلَ. A
+# foreign name can have a long vowel there (واتساب, فاكس), an Arabic word cannot.
+_PREFIX_WASL = re.compile("^((?:(?:\u0648\u064e)?\u062a\u064e(?=\u0627\u0644\u0644)|(?:[\u0623\u0644]\u064e)?(?:[\u0648\u0641]\u064e(?:\u0628\u0650)?|\u0628\u0650)))\u0627"
+                          "(?=[\u0621-\u0643\u0645-\u0647]\u0652[\u0621-\u064a]|\u062a(?:\u0651[\u064e-\u0650]|[\u064e-\u0650]\u0651)[\u0621-\u064a]|[\u062f\u0637\u0636\u0632](?:\u0651[\u064e-\u0650]|[\u064e-\u0650]\u0651)[\u0621-\u064a][\u064b-\u0652]*[\u0621-\u064a]|(?<=\u062a\u064e\u0627)\u0644\u0644|\u0644\u0652\u062a[\u064e\u0650][\u0641-\u0642\u0632\u0645\u0647\u062d\u0628\u0635\u062c]\u064e?[\u0649\u0637\u062a\u0645\u0633\u0642\u0635\u0627])")
+_FOREIGN = set("فاغنر واطسون فازلين فاسكو فاستيان فارنهايت فاندربيلت واشنطون واندا فاكس واتس واتساب واتسآب وارسو وارنر وانغ والت والتر فانكوفر فالنتاين فارما فاست واتر فانتازيا فانتوم فاندام فانز فانتا "
+               "واشنطن وارن والمارت فالكون فالكونز فاستر فانسي والدورف وارويك فارجاس فابيوس فاندوم".split())
+
+
+def _wasl_after_prefix(w: str) -> str:
+    bare = re.sub("[" + MARKS + "]", "", w)
+    if bare in _FOREIGN or re.sub("(?:ات|يون|يين|ية|ي|ا)$", "", bare) in _FOREIGN:
+        return w
+    w = re.sub("^((?:\u0623\u064e(?:\u0641\u064e)?|\u0644\u064e)\u0628\u0650)\u0627(?=\u0644)", "\\1" + WASLA, w)      # أَفَبِالْبَاطِلِ، لَبِالْمِرْصَادِ
+    return _PREFIX_WASL.sub("\\1" + WASLA, w)
+
+
+# 3.1: where speech starts on hamzat al-wasl, a verb whose third letter has a damma starts with u (اُنْظُرْ، اُكْتُبْ، اُسْتُخْدِمَ),
+# not i; the damma of اِمْشُوا belongs to its ending, and the nouns (اِسْمُهُ، اِبْنُ) keep their i.
+_START_U = re.compile("^\u0627(?=[\u0621-\u064a](?:(?:\u0652[\u0621-\u064a]\u0651?|\u0651)\u064f|\u064f\u0651))")
+_U_DEFECTIVE = {"ادعوا", "اغزوا", "اتلوا", "ارجوا", "ابلوا", "اعفوا", "امحوا", "اشكوا", "ادنوا", "اخلوا", "اغدوا", "اسموا"}
+
+
+def _start_damma(w: str) -> str:
+    bare = re.sub("[" + MARKS + "]", "", w)
+    # a verb with two letters before its waw: اِمْشُوا، اِرْمُوهُ، اِهْدُونِي (but اُدْعُوا، اُدْعُونِي)
+    weak = re.fullmatch("(\u0627[\u0621-\u064a]{2}\u0648)(?:\u0627|\u0647|\u0647\u0627|\u0647\u0645|\u0647\u0645\u0627|\u0647\u0646|\u0646\u064a|\u0646\u0627)", bare)
+    if bare.startswith("\u0627\u0644") or (weak and weak.group(1) + "\u0627" not in _U_DEFECTIVE and "\u0651" not in w) \
+            or re.match("\u0627(?:\u0628\u0646|\u0633\u0645|\u0645\u0631\u0624)(?:\u0647|\u0643|\u0646\u0627|$)", bare):
+        return w
+    return _START_U.sub("\u0627\u064f", w)
+
+
+_WRITTEN_ALIF_VOWEL = re.compile("(?:(?<=^)|(?<=[\\s\"'(«]))((?:[وفبكل][\u064e\u0650]?)?)\u0627[\u064e\u064f\u0650]")
+
+
+def script_wasl(text: str) -> str:
+    """3.0 (#31): mark_wasl for a recording script: a vowel the writer put on a bare alif at a word's start (اُكْتُبْ،
+    اِسْتَمِعْ) shows hamzat al-wasl, not a hamza, so it is taken off first, as the reading path does; mark_wasl would
+    otherwise take it for the diacritizer's and give the word a glottal stop the speaker did not say."""
+    return mark_wasl(_WRITTEN_ALIF_VOWEL.sub("\\1\u0627", text))
+
+
+def mark_wasl(text: str, shorten: bool = True) -> str:
+    """Hamzat al-wasl in connected speech. shorten=False (2.23, for Phonon voices, which were trained on ordinary spelling)
+    keeps a long vowel before it as written (فِي ٱلْبَيْتِ, not فِ ٱلْبَيْتِ); the helping vowels are given either way."""
+    text = normalize(text)
+    out = []
+    prev_word = False
+    last = None
+    pos = 0
+    for m in _word.finditer(text):
+        gap = text[pos:m.start()]
+        if _phrase_break.search(gap):
+            prev_word = False
+        w = m.group(0)
+        if re.fullmatch("[" + ALEF + WASLA + MARKS + "\u0640]+", w):
+            out.append(gap)  # a lone alif is a typo, not a word
+            pos = m.end()
+            continue
+        # 2.23: a word already written with the wasla (ٱللَّه, as the fixed-word table writes it) joins too: the
+        # sukun before it takes its helping vowel (مِنَ ٱللَّه) and a long vowel before it is shortened (عَلَى ٱللَّه)
+        hw = _hamza_alif(w) if w.startswith(ALEF) else None
+        if hw is not None:
+            w = hw                                  # a hamza, not a wasla: the word stands on its own
+        elif prev_word and (w.startswith(ALEF) or w.startswith(WASLA)):
+            if w.startswith(ALEF):
+                w = WASLA + re.sub("^[" + MARKS + "]+", "", w[1:])
+            if last is not None:
+                out[last] = _helping_vowel(out[last])
+                if shorten:
+                    out[last] = _short_before_wasl(out[last])
+        elif w.startswith(ALEF):
+            w = _start_damma(w)
+        elif w.startswith(WASLA) and _start_damma(ALEF + w[1:]) != ALEF + w[1:]:
+            w = _start_damma(ALEF + w[1:])
+        w = _wasl_after_prefix(w)
+        out.append(gap)
+        out.append(w)
+        last = len(out) - 1
+        prev_word = True
+        pos = m.end()
+    out.append(text[pos:])
+    return "".join(out)
+
+
+if __name__ == "__main__":
+    import sys
+    for line in sys.stdin:
+        sys.stdout.write(mark_wasl(line))

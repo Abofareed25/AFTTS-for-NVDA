@@ -1,0 +1,21 @@
+Syntherceptor
+=============
+
+This folder contains the unmodified Syntherceptor installer, a separate
+component used by AF TTS to let other Windows programs speak through NVDA.
+
+File: syntherceptor.exe
+Version: 2026.8.21.29,56d69062 (built 21 August 2026)
+MD5: 6f7e50adab6c517ff28b45f0c36334cd
+Downloaded from: https://syntherceptor.jantrid.net/
+
+Author: James Teh <jamie@jantrid.net>
+Copyright: 2025 James Teh
+License: GNU General Public License version 2.0
+
+Source code for this exact version:
+https://github.com/jcsteh/syntherceptor/tree/56d69062ef59b5af05504948f4976850cc563e1f
+
+The file is redistributed here unchanged, as a separate program, not linked
+with AF TTS. It is installed and removed by its own installer and uninstaller.
+The full license text is in LICENSE.txt next to this file.

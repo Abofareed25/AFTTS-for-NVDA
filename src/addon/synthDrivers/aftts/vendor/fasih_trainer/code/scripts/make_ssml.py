@@ -1,0 +1,43 @@
+"""text.tsv -> one SSML document (one <s> per utterance, in id order) + ids list."""
+import sys, os, re
+from xml.sax.saxutils import escape
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ar_prep import mark_wasl, script_wasl
+FR = os.environ.get("RHV_LANG") == "French"
+EN = os.environ.get("RHV_LANG") in ("English", "EnglishGB")
+BI = os.environ.get("RHV_LANG") == "ArabicEnglish"   # bilingual: Arabic and English in one voice
+if BI:
+    from bi_prep import training_text
+if FR:
+    from fr_prep import prepare
+# 2.2: German, Norwegian and Turkish: their own text front ends and language tags
+OTHER = {"German": ("de", "de_prep"), "Norwegian": ("nb", "nb_prep"), "Turkish": ("tr", "tr_prep")}.get(os.environ.get("RHV_LANG"))
+if OTHER:
+    prepare = __import__(OTHER[1]).prepare
+
+from sentence_ends import ends_to_commas     # 2.23: shared with full_labels.py
+
+
+tsv, out_ssml, out_ids = sys.argv[1:4]
+ids, sents = [], []
+for line in open(tsv, encoding="utf-8"):
+    uid, _dur, txt = line.rstrip("\n").split("\t")
+    ids.append(uid)
+    t = txt.strip()
+    # one recording = one sentence: mid-line sentence ends become commas (keeps the pause)
+    if BI:
+        sents.append(training_text(t))
+    elif EN:
+        sents.append(ends_to_commas(t))
+    elif FR or OTHER:
+        sents.append(ends_to_commas(prepare(t)))
+    else:
+        t = ends_to_commas(t, "\u060C")
+        sents.append(script_wasl(t))
+with open(out_ssml, "w", encoding="utf-8") as f:
+    f.write('<speak xml:lang="%s">\n' % ("en" if EN else "fr" if FR else OTHER[0] if OTHER else "ar"))   # the bilingual language answers to ar
+    for s in sents:
+        f.write("<s>" + escape(s) + "</s>\n")
+    f.write("</speak>\n")
+open(out_ids, "w").write("\n".join(ids) + "\n")
+print(len(ids), "sentences")
