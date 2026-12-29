@@ -5,6 +5,16 @@
 # with every row and in NOTICE.txt.
 # Copyright (C) 2026 Abu Fareed. GPL-3.0.
 
+import addonHandler
+
+try:
+	addonHandler.initTranslation()
+except Exception:
+	import builtins
+
+	if not hasattr(builtins, "_"):
+		builtins._ = lambda message: message
+
 import hashlib
 import json
 import os
@@ -425,8 +435,8 @@ def rows(voices=None):
 			label += ", %s" % voice["locale"]
 		note = (voice.get("description") or "").strip()
 		note = (note + " " if note else "") + (
-			"Gradium's Phonon model, %s. Not part of the add-on: downloaded from its publishers, "
-			"attribution to Gradium required, commercial use not allowed." % LICENCE
+			_("Gradium's Phonon model, %s. Not part of the add-on: downloaded from its publishers, "
+			  "attribution to Gradium required, commercial use not allowed.") % LICENCE
 		)
 		out.append({
 			"key": "ph-%s-%s" % (code, name),

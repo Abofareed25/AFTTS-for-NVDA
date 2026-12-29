@@ -4,6 +4,16 @@
 # address, each checked against the SHA-256 the engine module pins.
 # Copyright (C) 2026 Abu Fareed. GPL-3.0.
 
+import addonHandler
+
+try:
+	addonHandler.initTranslation()
+except Exception:
+	import builtins
+
+	if not hasattr(builtins, "_"):
+		builtins._ = lambda message: message
+
 import hashlib
 import os
 import threading
@@ -187,7 +197,7 @@ def rows():
 			continue
 		for number, name, gender in extra.get("voices") or []:
 			label = "Cadence Pulse: %s (%s)" % (name, gender)
-			note = (
+			note = _(
 				"Zakaria Belhadi's Cadence Pulse engine, voice %s. Proprietary but free to use, "
 				"downloaded from its author with attribution as its licence requires; not part of the add-on."
 			) % name

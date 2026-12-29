@@ -32,6 +32,9 @@ msgstr "حُذف %d صوتًا من قوائم أصوات البرامج الأ�
 msgid "%d voices were removed."
 msgstr "تم حذف %d صوتًا."
 
+msgid "%s (tiny-voca models; engine GPL-3.0 from Fasih)"
+msgstr "%s (نماذج tiny-voca؛ والمحرّك GPL-3.0 من فصيح)"
+
 msgid "%s - %s"
 msgstr "%s - %s"
 
@@ -224,6 +227,9 @@ msgstr "برق فقط"
 msgid "Built-in rule"
 msgstr "القاعدة المدمجة"
 
+msgid "Cadence Pulse"
+msgstr "Cadence Pulse"
+
 msgid "Cancel &download"
 msgstr "إلغاء ال&تنزيل"
 
@@ -293,6 +299,9 @@ msgstr "صوت Gemini عبر الإنترنت"
 msgid "Gemini speaks online with your own Google AI Studio key. Add the key here and its 30 voices appear in the Arabic and English voice lists. Nothing is sent to Google unless you choose one of those voices."
 msgstr "يتحدث Gemini عبر الإنترنت بمفتاحك الخاص من Google AI Studio. أضف المفتاح هنا فتظهر أصواته الثلاثون في قائمتي الأصوات العربية والإنجليزية. لا يُرسل شيء إلى Google إلا إذا اخترت أحد تلك الأصوات."
 
+msgid "Gradium's Phonon model, %s. Not part of the add-on: downloaded from its publishers, attribution to Gradium required, commercial use not allowed."
+msgstr "نموذج Phonon من Gradium، %s. ليس جزءًا من الإضافة: يُنزَّل من ناشريه، مع نسبه إلى Gradium، والاستعمال التجاري غير مسموح."
+
 msgid "High"
 msgstr "عالٍ"
 
@@ -317,6 +326,9 @@ msgstr "اتركها كما هي"
 msgid "Low"
 msgstr "منخفض"
 
+msgid "MMS Arabic (Meta)"
+msgstr "MMS العربي (ميتا)"
+
 msgid "Manage voices"
 msgstr "إدارة الأصوات"
 
@@ -325,6 +337,9 @@ msgstr "Matcha-TTS"
 
 msgid "Medium"
 msgstr "متوسط"
+
+msgid "Meta's MMS Arabic voice, converted to ONNX for AF TTS. Licence CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/): attribution to Meta is required and commercial use is not allowed. Not part of the add-on package; downloaded separately."
+msgstr "صوت MMS العربي من ميتا، محوَّل إلى ONNX من أجل AF TTS. رخصته CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/): نسبه إلى ميتا مطلوب والاستعمال التجاري غير مسموح. ليس جزءًا من حزمة الإضافة؛ يُنزَّل على حدة."
 
 msgid "No AF TTS voice is offered to other programs yet."
 msgstr "لا يوجد صوت من AF TTS معروض على البرامج الأخرى بعد."
@@ -368,6 +383,9 @@ msgstr "تصل البرامج الأخرى على هذا الكمبيوتر إل
 msgid "Other programs on this computer reach speech through SAPI 5. These are your downloaded AF TTS voices, then the option to speak through NVDA itself, then the voices other programs already have. Space ticks a row, then Add or Remove acts on the ticked rows."
 msgstr "تصل البرامج الأخرى على هذا الكمبيوتر إلى الكلام عبر SAPI 5. هذه أصوات AF TTS التي نزلتها، ثم خيار الكلام بصوت NVDA نفسه، ثم الأصوات الموجودة أصلًا في البرامج الأخرى. مسافة تحدد الصف، ثم إضافة أو إزالة تعمل على الصفوف المحددة."
 
+msgid "Phonon"
+msgstr "Phonon"
+
 msgid "Piper VITS"
 msgstr "Piper VITS"
 
@@ -397,6 +415,9 @@ msgstr "أصوات RHVoice"
 
 msgid "Rawi only"
 msgstr "راوي فقط"
+
+msgid "Reads by its own dialect's rules (%s)."
+msgstr "يقرأ بقواعد لهجته (%s)."
 
 msgid "Remove %d voices from this computer?"
 msgstr "إزالة %d صوتًا من هذا الكمبيوتر؟"
@@ -454,6 +475,9 @@ msgstr "Supertonic 3"
 
 msgid "Testing the online voice, one moment."
 msgstr "جارٍ اختبار الصوت عبر الإنترنت، لحظة."
+
+msgid "That engine is not available in this version."
+msgstr "هذا المحرّك غير متاح في هذه النسخة."
 
 msgid "That file is not a voice pack."
 msgstr "هذا الملف ليس حزمة صوت."
@@ -563,6 +587,15 @@ msgstr "هذا الصوت يأتي مع الإضافة، فلا شيء لتنز�
 msgid "This voice could not be played."
 msgstr "تعذر تشغيل هذا الصوت."
 
+msgid "Those voices are not on this computer."
+msgstr "هذه الأصوات غير موجودة على هذا الحاسوب."
+
+msgid "TinyVoca"
+msgstr "TinyVoca"
+
+msgid "TinyVoca model %s by %s, %s."
+msgstr "نموذج TinyVoca %s من %s، %s."
+
 msgid "Voice packs (*.zip)|*.zip"
 msgstr "حزم الأصوات (*.zip)|*.zip"
 
@@ -583,6 +616,9 @@ msgstr "لم تنزّل أي صوت بعد، فلا شيء لعرضه على ا�
 
 msgid "You have not downloaded a voice yet. You can still let other programs speak through NVDA."
 msgstr "لم تنزّل أي صوت بعد. يمكنك مع ذلك أن تدع البرامج الأخرى تتكلم عبر NVDA."
+
+msgid "Zakaria Belhadi's Cadence Pulse engine, voice %s. Proprietary but free to use, downloaded from its author with attribution as its licence requires; not part of the add-on."
+msgstr "محرّك Cadence Pulse لزكريا بلهادي، الصوت %s. ملكي لكنه مجاني الاستعمال، يُنزَّل من صاحبه مع نسبه كما تشترط رخصته؛ وليس جزءًا من الإضافة."
 
 msgid "Zip files (*.zip)|*.zip"
 msgstr "ملفات zip (*.zip)|*.zip"
@@ -605,8 +641,14 @@ msgstr "منزّل"
 msgid "in SAPI 5"
 msgstr "في SAPI 5"
 
+msgid "its author"
+msgstr "ناشره"
+
 msgid "not checked"
 msgstr "غير محدد"
 
 msgid "not in SAPI 5"
 msgstr "ليس في SAPI 5"
+
+msgid "open licence"
+msgstr "رخصة مفتوحة"

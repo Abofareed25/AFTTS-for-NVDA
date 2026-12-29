@@ -3,6 +3,16 @@
 # each with its publisher, licence and checksum; the models themselves are downloaded on request.
 # Copyright (C) 2026 Abu Fareed. GPL-3.0.
 
+import addonHandler
+
+try:
+	addonHandler.initTranslation()
+except Exception:
+	import builtins
+
+	if not hasattr(builtins, "_"):
+		builtins._ = lambda message: message
+
 import hashlib
 import json
 import os
@@ -276,9 +286,9 @@ def rows(models=None):
 			label = "%s: %s" % (title, name) if name else "%s: voice %d" % (title, index + 1)
 			if gender:
 				label += " (%s)" % ("female" if gender.upper().startswith("F") else "male")
-			note = "TinyVoca model %s by %s, %s." % (title, entry.get("author") or "its author", licence or "open licence")
+			note = _("TinyVoca model %s by %s, %s.") % (title, entry.get("author") or _("its author"), licence or _("open licence"))
 			if dialect:
-				note += " Reads by its own dialect's rules (%s)." % dialect
+				note += " " + _("Reads by its own dialect's rules (%s).") % dialect
 			out.append({
 				"key": "tv-%s-%s" % (key, voice.get("id") or index),
 				"archive": "tv-%s-%s.onnx" % (key, voice.get("id") or index),
@@ -287,6 +297,6 @@ def rows(models=None):
 				"engineId": "tinyvoca:%s:%s" % (key, voice.get("id") or index),
 				"mb": int(round((entry.get("size") or 0) / 1000000.0)),
 				"note": note,
-				"license": "%s (tiny-voca models; engine GPL-3.0 from Fasih)" % (licence or "open licence"),
+				"license": _("%s (tiny-voca models; engine GPL-3.0 from Fasih)") % (licence or _("open licence")),
 			})
 	return out
